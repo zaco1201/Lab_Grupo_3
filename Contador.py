@@ -1,3 +1,9 @@
+#Variables globales para funcion concatenar_palabras
+saludo = "Hola"
+cadena1 = "mundo"
+cadena2 = "desde"
+cadena3 = "Python"
+
 # Función para contar caracteres totales (incluyendo espacios)
 def contar_caracteres(texto):
     return len(texto)
@@ -19,6 +25,14 @@ def contar_vocales(texto):
             contador += 1
     return contador
 
+
+# Funcion que concatena palabras
+def concatenar_palabras(*args):
+    resultado = ""
+    for palabra in args:
+        resultado += palabra + " "
+    return resultado.strip()
+
 # Programa principal con menú
 while True:
     print("\n--- MENÚ ---")
@@ -26,13 +40,18 @@ while True:
     print("2. Contar caracteres (sin espacios)")
     print("3. Contar palabras")
     print("4. Contar vocales")
-    print("5. Salir")
+    print("5. Concatenar palabras")
+    print("6. Salir")
 
-    opcion = input("Seleccione una opción (1-5): ")
+    opcion = input("Seleccione una opción (1-6): ")
 
     # Opción para salir del programa
-    if opcion == "5":
+    if opcion == "6":
         print("¡Hasta luego!")
+        break
+
+    if opcion == "5":
+        print("Los textos han sido concatenados:", concatenar_palabras(saludo, cadena1, cadena2, cadena3))
         break
 
     # Pedimos el texto solo si no quiere salir
