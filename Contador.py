@@ -19,6 +19,14 @@ def contar_vocales(texto):
             contador += 1
     return contador
 
+# Nueva función: contar letras mayúsculas
+def contar_mayusculas(texto):
+    contador = 0
+    for letra in texto:
+        if letra.isupper():
+            contador += 1
+    return contador
+
 # Programa principal con menú
 while True:
     print("\n--- MENÚ ---")
@@ -26,12 +34,13 @@ while True:
     print("2. Contar caracteres (sin espacios)")
     print("3. Contar palabras")
     print("4. Contar vocales")
-    print("5. Salir")
+    print("5. Contar letras mayúsculas")
+    print("6. Salir")
 
-    opcion = input("Seleccione una opción (1-5): ")
+    opcion = input("Seleccione una opción (1-6): ")
 
     # Opción para salir del programa
-    if opcion == "5":
+    if opcion == "6":
         print("¡Hasta luego!")
         break
 
@@ -47,5 +56,7 @@ while True:
         print("Cantidad de palabras:", contar_palabras(texto))
     elif opcion == "4":
         print("Cantidad de vocales:", contar_vocales(texto))
+    elif opcion == "5":
+        print("Cantidad de letras mayúsculas:", contar_mayusculas(texto))
     else:
         print("Opción inválida, intente de nuevo.")
